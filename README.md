@@ -1,17 +1,21 @@
-# Playwright Reporter for QAStudio.dev
+# Playwright Reporter for QA Studio
+
+<div align="center">
+  <img src="docs/qa-logo.svg" alt="QA Studio Logo" width="300">
+</div>
 
 [![npm version](https://badge.fury.io/js/@qastudio%2Fplaywright.svg)](https://www.npmjs.com/package/@qastudio-dev/playwright)
 [![CI](https://github.com/QAStudio-Dev/playwright/actions/workflows/test.yml/badge.svg)](https://github.com/QAStudio-Dev/playwright/actions/workflows/test.yml)
 [![Publish](https://github.com/QAStudio-Dev/playwright/actions/workflows/publish.yml/badge.svg)](https://github.com/QAStudio-Dev/playwright/actions/workflows/publish.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 
-A comprehensive Playwright test reporter that automatically sends test results to the QAStudio.dev test management platform.
+A comprehensive Playwright test reporter that automatically sends test results to the QA Studio test management platform.
 
 ## Features
 
-- ✅ Automatic test result reporting to QAStudio.dev
+- ✅ Automatic test result reporting to QA Studio
 - ✅ Auto-creation of test runs
-- ✅ Map Playwright tests to QAStudio.dev test cases
+- ✅ Map Playwright tests to QA Studio test cases
 - ✅ Upload screenshots and videos for failed tests
 - ✅ Capture error context (code snippets, error location, test steps)
 - ✅ Include console output for enhanced debugging
@@ -75,15 +79,15 @@ export default defineConfig({
 npx playwright test
 ```
 
-Test results will be automatically sent to QAStudio.dev!
+Test results will be automatically sent to QA Studio!
 
 ## Configuration Options
 
 | Option                    | Type    | Required | Default        | Description                                         |
 | ------------------------- | ------- | -------- | -------------- | --------------------------------------------------- |
-| `apiUrl`                  | string  | ✅       | -              | QAStudio.dev API base URL                           |
+| `apiUrl`                  | string  | ✅       | -              | QA Studio API base URL                           |
 | `apiKey`                  | string  | ✅       | -              | API key for authentication                          |
-| `projectId`               | string  | ✅       | -              | QAStudio.dev project ID                             |
+| `projectId`               | string  | ✅       | -              | QA Studio project ID                             |
 | `testRunId`               | string  | ❌       | -              | Existing test run ID (auto-created if not provided) |
 | `environment`             | string  | ❌       | `'default'`    | Environment name (e.g., 'CI', 'staging')            |
 | `createTestRun`           | boolean | ❌       | `true`         | Auto-create test run if testRunId not provided      |
@@ -103,11 +107,11 @@ Test results will be automatically sent to QAStudio.dev!
 | `timeout`                 | number  | ❌       | `30000`        | API request timeout (ms)                            |
 | `silent`                  | boolean | ❌       | `true`         | Don't fail tests if API is unavailable              |
 
-## Linking Tests to QAStudio.dev Test Cases
+## Linking Tests to QA Studio Test Cases
 
-**Test case mapping is optional!** The reporter will automatically send all test results to QAStudio.dev, even without explicit test case IDs. Tests are automatically mapped based on the hierarchy of test names and groups from your Playwright test structure (using `describe` blocks and test titles). This maintains the same organization in QAStudio.dev as in your test files.
+**Test case mapping is optional!** The reporter will automatically send all test results to QA Studio, even without explicit test case IDs. Tests are automatically mapped based on the hierarchy of test names and groups from your Playwright test structure (using `describe` blocks and test titles). This maintains the same organization in QA Studio as in your test files.
 
-However, if you want to link specific Playwright tests to existing QAStudio.dev test cases for better organization and traceability, there are two ways to do so:
+However, if you want to link specific Playwright tests to existing QA Studio test cases for better organization and traceability, there are two ways to do so:
 
 ### Method 1: Using Annotations (Recommended)
 
@@ -117,7 +121,7 @@ import { test, expect } from '@playwright/test';
 test('user can login', async ({ page }) => {
   test.info().annotations.push({
     type: 'testCaseId',
-    description: 'QA-123', // QAStudio.dev test case ID
+    description: 'QA-123', // QA Studio test case ID
   });
 
   // Your test code...
@@ -137,7 +141,7 @@ test('[QA-123] user can login', async ({ page }) => {
 ```typescript
 test('user can login', async ({ page }) => {
   // Your test code...
-  // This test will still be reported to QAStudio.dev automatically!
+  // This test will still be reported to QA Studio automatically!
 });
 ```
 
@@ -161,7 +165,7 @@ test('critical user flow', async ({ page }) => {
 });
 ```
 
-All annotations are sent to QAStudio.dev as metadata.
+All annotations are sent to QA Studio as metadata.
 
 ## Error Context and Debugging
 
@@ -244,7 +248,7 @@ When a test fails with error context enabled, the reporter sends:
 }
 ```
 
-This rich context makes it much easier to understand and debug test failures directly in QAStudio.dev.
+This rich context makes it much easier to understand and debug test failures directly in QA Studio.
 
 ## Advanced Configuration
 
@@ -324,7 +328,7 @@ export default defineConfig({
 
 ## Error Handling
 
-By default, the reporter operates in "silent" mode, meaning it won't fail your tests if the QAStudio.dev API is unavailable. Errors are logged to the console but don't affect test execution.
+By default, the reporter operates in "silent" mode, meaning it won't fail your tests if the QA Studio API is unavailable. Errors are logged to the console but don't affect test execution.
 
 To make API failures throw errors:
 
@@ -364,11 +368,11 @@ Each test result includes:
 
 ## Troubleshooting
 
-### Tests not appearing in QAStudio.dev
+### Tests not appearing in QA Studio
 
 1. Check your API credentials are correct
 2. Enable verbose mode to see detailed logs
-3. Verify the project ID exists in QAStudio.dev
+3. Verify the project ID exists in QA Studio
 4. Check that tests are linked with valid test case IDs
 
 ### API timeout errors
