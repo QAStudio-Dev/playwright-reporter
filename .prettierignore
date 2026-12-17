@@ -31,3 +31,6 @@ temp/
 # Documentation that should preserve formatting
 CHANGELOG.md
 LICENSE
+
+# QA Studio Review policy / learnings (avoid reformatting guidance)
+.qastudio/
