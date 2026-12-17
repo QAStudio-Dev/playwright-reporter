@@ -1,0 +1,17 @@
+# Policy for QA Studio Review on the Playwright reporter package.
+ignore:
+  - "dist/**"
+  - "coverage/**"
+  - "examples/**"
+  - "**/*.lock"
+  - "**/package-lock.json"
+guidance: |
+  Implements Playwright Reporter: onBegin → onTestBegin → onTestEnd → onEnd.
+  silent defaults to true; API failures must not throw into the test run.
+  Report only the final retry. testRunReadyPromise must resolve/reject in a finally path.
+  Upload promises in onTestEnd are fire-and-forget but tracked and awaited in onEnd.
+  Counts must stay consistent: subtract upload failures by status so total = passed + failed + skipped.
+  Auth header is Authorization: Bearer <apiKey>. Do not log API keys or full auth headers.
+  Prefix user-facing errors with [QAStudio.dev Reporter]. Keep payload shapes compatible with the Python reporter and Studio public API.
+minSeverity: medium
+maxComments: 5
